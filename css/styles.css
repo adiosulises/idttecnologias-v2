@@ -1,3 +1,14 @@
+/* Los atributos width/height del HTML solo reservan espacio; el tamaño lo define el CSS */
+:where(img[width][height]) {
+    width: auto;
+    height: auto;
+}
+
+/* js/main.js quita esta clase cuando el elemento está por entrar en pantalla */
+.js .lazy-bg {
+    background-image: none !important;
+}
+
 body {
     font-family: 'Inter', sans-serif !important;
 
@@ -656,10 +667,14 @@ ul {
 
 
 @media only screen and (min-width: 992px) {
+    .formulario-contacto {
+        display: flex;
+        flex-direction: column;
+    }
+
     .telefono-correo {
-        position: absolute;
-        bottom: 0;
-        margin: 0;
+        margin: auto 0 0;
+        padding-top: 18px;
     }
 }
 
@@ -1246,7 +1261,7 @@ ul {
 }
 
 .eq-sat-mobile {
-    background-image: url(/img/equipos\ satelitales\ mobile.webp);
+    background-image: url(/img/equipos_satelitales_mobile.webp);
     background-size: cover;
     background-position: center;
     text-align: center;
